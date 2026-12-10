@@ -701,7 +701,7 @@ ${SBF.out.length?`<p class="mute" style="font-size:13px;margin:8px 0 0">Waiting 
 <div class="item">${board.map((f,i)=>`<div class="cr"><div><b>${i+1}. ${e(f.name)}</b><small>${f.st?e(f.st.lvl)+' · '+f.st.planes+' variants · '+f.st.airports+' airports · '+f.st.airlines+' airlines':'No data yet'}</small></div><div style="display:flex;gap:8px;align-items:center"><b class="disp">${f.st?Number(f.st.pts).toLocaleString('en'):'–'}</b>${f.me?'':`<button class="btn g" style="padding:4px 8px" data-a="sbdel" data-x="${f.id}" aria-label="Remove friend">✕</button>`}</div></div>`).join('')}${SBF.friends.length?'':'<p class="mute" style="font-size:13px;margin:6px 0 0">Share your code with a friend, or enter theirs, to compare collections.</p>'}</div>`}
 
 /* ACCOUNT GATE: on the hosted site the app needs an account. Not active in file or claude.ai previews. */
-const GATE=/gate=1/.test(location.search)||!/claude|^$/i.test(location.hostname)&&location.protocol!='file:';
+const GATE=/gate=1/.test(location.search)||(location.protocol!='file:'&&!!location.hostname&&!/(^|\.)(claude\.ai|claude\.com|claudeusercontent\.com|anthropic\.com)$/i.test(location.hostname));
 let sbBoot=GATE;
 window.gateRender=()=>{const g=document.getElementById('gate');if(!g)return;const on=GATE&&!SBU;document.body.classList.toggle('gated',on);if(!on){g.innerHTML='';return}
 if(document.activeElement&&g.contains(document.activeElement)&&g.innerHTML)return;
