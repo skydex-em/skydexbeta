@@ -1,5 +1,4 @@
 [index.html](https://github.com/user-attachments/files/36152824/index.html)
-# skydexbeta<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>SKYDEX</title>
 <meta name="claude:search" content="SKYDEX is an aviation collector app. Users collect aircraft types and individual tail registrations, log flights, and set up crew flight notifications. Dark navy design, like a plane-spotting Pokédex crossed with a flight diary.">
